@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Meet | Aspiring Data Analyst</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader-content">
+            <div class="loader-text" id="loader-text">0%</div>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">M<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="hover-target">Home</a></li>
+            <li><a href="#about" class="hover-target">About</a></li>
+            <li><a href="#skills" class="hover-target">Skills</a></li>
+            <li><a href="#projects" class="hover-target">Projects</a></li>
+            <li><a href="#certifications" class="hover-target">Certifications</a></li>
+            <li><a href="#timeline" class="hover-target">Journey</a></li>
+            <li><a href="#contact" class="hover-target">Contact</a></li>
+        </ul>
+        <div class="hamburger hover-target">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#timeline">Journey</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <p class="greeting reveal-up">Welcome to my world</p>
+            <h1 class="reveal-up">Hi, I'm <span class="gradient-text">Meet Adraja</span><br>Aspiring Data Analyst</h1>
+            <h2 class="typing-container reveal-up"><span id="typewriter"></span><span class="cursor-blink">|</span></h2>
+
+            <div class="hero-btns reveal-up">
+                <a href="#projects" class="btn btn-primary hover-target">View Projects <i class="fas fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-secondary hover-target">Contact Me</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <p>Scroll Down</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>About <span class="gradient-text">Me</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-image reveal-left hover-target">
+                    <!-- Placeholder using a tech illustration -->
+                    <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800&auto=format&fit=crop" alt="Meet | Developer & Analyst">
+                    <div class="image-backdrop"></div>
+                </div>
+                <div class="about-text reveal-right">
+                    <h3>Data Analyst</h3>
+                    <p>I am a Data Analyst student currently in the 6th semester of my college program. I completed my 10th in 2021 and 12th in 2023. I am expected to graduate in 2027. I am developing skills in data analysis and business intelligence tools.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="3">0</h4>
+                            <p>Years of College</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="4">0</h4>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="100">0</h4>
+                            <p>Coffee Cups</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>My <span class="gradient-text">Skills</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="skills-grid">
+                <!-- Skill Cards -->
+                <div class="skill-card reveal-up hover-target" data-delay="0">
+                    <div class="skill-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python</h3>
+                    <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
+                </div>
+                <div class="skill-card reveal-up hover-target" data-delay="0.1">
+                    <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Power BI</h3>
+                    <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
+                </div>
+                <div class="skill-card reveal-up hover-target" data-delay="0.2">
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h3>SQL</h3>
+                    <div class="progress-bar"><div class="progress" data-width="75%"></div></div>
+                </div>
+                <div class="skill-card reveal-up hover-target" data-delay="0.3">
+                    <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
+                    <h3>Excel</h3>
+                    <div class="progress-bar"><div class="progress" data-width="90%"></div></div>
+                </div>
+                <div class="skill-card reveal-up hover-target" data-delay="0.4">
+                    <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI (Moderate)</h3>
+                    <div class="progress-bar"><div class="progress" data-width="60%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Featured <span class="gradient-text">Projects</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card reveal-up hover-target" data-delay="0">
+                    <div class="project-img">
+                        <!-- Project preview image placeholder -->
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" alt="Gurgaon Real Estate Market Analysis">
+                        <div class="project-overlay">
+                            <div class="project-links project-buttons">
+                                <a href="https://www.kaggle.com/datasets/nikhilmehrahr26/gurgaon-real-estate-dataset" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Dataset</a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="background: rgba(15, 23, 42, 0.8); color: white;">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3>Gurgaon Real Estate Market Analysis</h3>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <p>Analyze Gurgaon real estate market trends using Python and Pandas. The project explores property prices, location distribution, and key market insights using data analysis techniques.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Data Visualization</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card reveal-up hover-target" data-delay="0.2">
+                    <div class="project-img">
+                        <!-- Project preview image placeholder -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Global Airbnb Performance Dashboard">
+                        <div class="project-overlay">
+                            <div class="project-links project-buttons">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Dataset</a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="background: rgba(15, 23, 42, 0.8); color: white;">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3>Global Airbnb Performance Dashboard</h3>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <p>Developed an interactive Power BI dashboard to analyze global Airbnb performance including revenue trends, booking patterns, and regional insights. Includes interactive filters and KPI cards.</p>
+                        <div class="project-tags">
+                            <span>Power BI</span>
+                            <span>Data Visualization</span>
+                            <span>Business Intelligence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>My <span class="gradient-text">Certifications</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="cert-grid">
+                <!-- Certificate 1 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/python_data_science.jpg', 'Python for Data Science - IIT Madras')">
+                        <img src="assets/certificates/Screenshot (942).png" alt="Python for Data Science" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Python for Data Science</h3>
+                        <h4>IIT Madras – NPTEL</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jul–Aug 2025</p>
+                        <div class="cert-tags">
+                            <span>Python</span>
+                            <span>Data Science</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 2 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.1">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/gcp_beginners.jpg', 'Google Cloud Platform for Beginners - Great Learning')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 081958.png" alt="Google Cloud Platform for Beginners" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Google Cloud Platform for Beginners</h3>
+                        <h4>Great Learning</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 11, 2026</p>
+                        <div class="cert-tags">
+                            <span>GCP</span>
+                            <span>Cloud Computing</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 3 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.2">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/deloitte.jpg', 'Data Analytics Job Simulation - Deloitte (Forage)')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 081920.png" alt="Data Analytics Job Simulation" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Data Analytics Job Simulation</h3>
+                        <h4>Deloitte (Forage)</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 11, 2026</p>
+                        <div class="cert-tags">
+                            <span>Data Analytics</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 4 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.3">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/intro_data_analytics.jpg', 'Introduction to Career Skills in Data Analytics - LinkedIn Learning')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 081945.png" alt="Introduction to Career Skills in Data Analytics" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Introduction to Career Skills in Data Analytics</h3>
+                        <h4>LinkedIn Learning</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 12, 2026</p>
+                        <div class="cert-tags">
+                            <span>Data Analytics</span>
+                            <span>Career Skills</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 5 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.4">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/data_analytics_foundations.jpg', 'Learning Data Analytics: Foundations - LinkedIn Learning')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 081933.png" alt="Learning Data Analytics: Foundations" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Learning Data Analytics: Foundations</h3>
+                        <h4>LinkedIn Learning</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 13, 2026</p>
+                        <div class="cert-tags">
+                            <span>Data Analytics</span>
+                            <span>Foundations</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 6 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.5">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/career_essentials_data_analysis.jpg', 'Career Essentials in Data Analysis - Microsoft & LinkedIn Learning')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 082036.png" alt="Career Essentials in Data Analysis" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Career Essentials in Data Analysis</h3>
+                        <h4>Microsoft & LinkedIn Learning</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 17, 2026</p>
+                        <div class="cert-tags">
+                            <span>Data Analysis</span>
+                            <span>Career Essentials</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 7 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.6">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/data_visualization_storytelling.jpg', 'Data Visualization: Storytelling - LinkedIn Learning')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 082011.png" alt="Data Visualization: Storytelling" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Data Visualization: Storytelling</h3>
+                        <h4>LinkedIn Learning</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 25, 2026</p>
+                        <div class="cert-tags">
+                            <span>Data Visualization</span>
+                            <span>Storytelling</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificate 8 -->
+                <div class="cert-card reveal-up hover-target" data-delay="0.7">
+                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/sql_data_reporting.jpg', 'SQL: Data Reporting and Analysis - LinkedIn Learning')">
+                        <img src="assets/certificates/Screenshot 2026-03-16 082023.png" alt="SQL: Data Reporting and Analysis" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
+                        <div class="cert-overlay">
+                            <i class="fas fa-search-plus"></i> View Certificate
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>SQL: Data Reporting and Analysis</h3>
+                        <h4>LinkedIn Learning</h4>
+                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Feb 7, 2026</p>
+                        <div class="cert-tags">
+                            <span>SQL</span>
+                            <span>Data Reporting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="section bg-light">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>My <span class="gradient-text">Journey</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content hover-target">
+                        <div class="date">2027</div>
+                        <h3>Expected Graduation</h3>
+                        <h4>College Program</h4>
+                        <p>Will complete my college education with specialized skills in Data Analytics.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content hover-target">
+                        <div class="date">2026</div>
+                        <h3>6th Semester Student</h3>
+                        <h4>Data Analytics</h4>
+                        <p>Currently in 6th semester learning Data Analytics and honing my skills in business intelligence.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content hover-target">
+                        <div class="date">2023</div>
+                        <h3>Completed 12th & Started College</h3>
+                        <h4>Higher Education</h4>
+                        <p>Successfully completed 12th grade and started my degree college program.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content hover-target">
+                        <div class="date">2021</div>
+                        <h3>Completed 10th</h3>
+                        <h4>High School</h4>
+                        <p>Successfully finished my 10th grade education.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Get in <span class="gradient-text">Touch</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="contact-content wrapper-glass reveal-up">
+                <div class="contact-info" style="width: 100%; text-align: center;">
+                    <h3>Find me online</h3>
+                    <p>Feel free to reach out through any of these platforms:</p>
+                    
+                    <div class="contact-links-grid" style="display: flex; justify-content: center; gap: 30px; margin-top: 30px; flex-wrap: wrap;">
+                        <a href="mailto:adrajameet7805@gmail.com" class="info-item hover-target" style="flex: 1; min-width: 250px; justify-content: center; text-decoration: none;">
+                            <i class="fas fa-envelope"></i>
+                            <span>adrajameet7805@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/meet-adraja-a20174284" target="_blank" rel="noopener noreferrer" class="info-item hover-target" style="flex: 1; min-width: 250px; justify-content: center; text-decoration: none;">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="https://github.com/adrajameet7805" target="_blank" rel="noopener noreferrer" class="info-item hover-target" style="flex: 1; min-width: 250px; justify-content: center; text-decoration: none;">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">M<span>.</span></div>
+            <p>&copy; <span id="year"></span> Meet. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="#home" class="hover-target">Home</a>
+                <a href="#projects" class="hover-target">Projects</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Certificate Modal -->
+    <div id="certModal" class="modal">
+        <span class="close-modal hover-target">&times;</span>
+        <img class="modal-content" id="certImage">
+        <div id="certCaption"></div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- GSAP / ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
