@@ -1,304 +1,505 @@
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger, TextPlugin);
-
-// Ensure particles.js initializes only when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // --- 1. Preloader ---
-    const loaderText = document.getElementById('loader-text');
-    const loaderBar = document.getElementById('loader-bar');
-    const preloader = document.querySelector('.preloader');
-    
-    let progress = 0;
-    const updateLoader = () => {
-        progress += Math.floor(Math.random() * 10) + 1;
-        if (progress > 100) progress = 100;
-        
-        loaderText.textContent = `${progress}%`;
-        loaderBar.style.width = `${progress}%`;
-        
-        if (progress < 100) {
-            setTimeout(updateLoader, Math.random() * 50 + 30);
-        } else {
-            // Once loaded, fade out and start entrance animations
-            gsap.to(preloader, {
-                yPercent: -100,
-                duration: 1,
-                ease: "power4.inOut",
-                delay: 0.5,
-                onComplete: () => {
-                    initHeroAnimations();
-                }
-            });
+    const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.matchMedia('(pointer: coarse)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+    if (hasGsap && !prefersReducedMotion) {
+        document.documentElement.classList.add('gsap-ready');
+        gsap.registerPlugin(ScrollTrigger);
+        if (typeof ScrollToPlugin !== 'undefined') {
+            gsap.registerPlugin(ScrollToPlugin);
+        }
+    }
+
+    /* =========================================
+       Page Loading Animation
+    ========================================= */
+    const loader = document.getElementById('page-loader');
+    const dismissLoader = () => {
+        if (loader && !loader.classList.contains('is-loaded')) {
+            loader.classList.add('is-loaded');
         }
     };
-    updateLoader();
 
-    // --- 2. Custom Cursor ---
-    const cursor = document.querySelector('.cursor');
-    const cursorDot = document.querySelector('.cursor-dot');
-    
-    // Smooth follow
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        // Immediate jump for dot
-        cursorDot.style.left = `${mouseX}px`;
-        cursorDot.style.top = `${mouseY}px`;
-    });
-    
-    // Request animation frame for smooth outer circle delay
-    const renderCursor = () => {
-        cursorX += (mouseX - cursorX) * 0.15;
-        cursorY += (mouseY - cursorY) * 0.15;
-        
-        cursor.style.left = `${cursorX}px`;
-        cursor.style.top = `${cursorY}px`;
-        
-        requestAnimationFrame(renderCursor);
+    if (loader) {
+        if (prefersReducedMotion) {
+            dismissLoader();
+        } else {
+            setTimeout(dismissLoader, 420);
+        }
+        window.addEventListener('load', dismissLoader);
+    }
+
+    /* =========================================
+       Scroll Progress, Navbar State & Back-To-Top
+    ========================================= */
+    const scrollProgress = document.getElementById('scroll-progress');
+    const navbar = document.getElementById('navbar');
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    const handleScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+        if (scrollProgress) {
+            scrollProgress.style.width = `${pct}%`;
+        }
+        if (navbar) {
+            navbar.classList.toggle('is-scrolled', scrollTop > 40);
+        }
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('visible', scrollTop > 420);
+        }
     };
-    renderCursor();
-    
-    // Hover Effects
-    const hoverTargets = document.querySelectorAll('.hover-target, a, button');
-    hoverTargets.forEach(target => {
-        target.addEventListener('mouseenter', () => {
-            cursor.classList.add('hovering');
-            cursorDot.classList.add('hovering');
-        });
-        target.addEventListener('mouseleave', () => {
-            cursor.classList.remove('hovering');
-            cursorDot.classList.remove('hovering');
-        });
-    });
 
-    // --- 3. Navigation Scroll Effect ---
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav.classList.add('scrolled');
-        } else {
-            nav.classList.remove('scrolled');
-        }
-    });
+    window.addEventListener('scroll', handleScrollUI, { passive: true });
+    handleScrollUI();
 
-    // Mobile Menu Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const mobileMenu = document.querySelector('.mobile-menu');
-    const mobileLinks = document.querySelectorAll('.mobile-menu a');
-    
-    let menuOpen = false;
-    hamburger.addEventListener('click', () => {
-        menuOpen = !menuOpen;
-        if(menuOpen) {
-            mobileMenu.classList.add('active');
-            hamburger.innerHTML = '<i class="fas fa-times"></i>';
-        } else {
-            mobileMenu.classList.remove('active');
-            hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-        }
-    });
-    
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-            hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-            menuOpen = false;
-        });
-    });
-
-    // --- 4. Particles JS Configuration ---
-    particlesJS('particles-js', {
-        particles: {
-            number: { value: 60, density: { enable: true, value_area: 800 } },
-            color: { value: "#3b82f6" },
-            shape: { type: "circle" },
-            opacity: { value: 0.3, random: true },
-            size: { value: 3, random: true },
-            line_linked: { enable: true, distance: 150, color: "#3b82f6", opacity: 0.1, width: 1 },
-            move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
-        },
-        interactivity: {
-            detect_on: "canvas",
-            events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
-            modes: { grab: { distance: 140, line_linked: { opacity: 0.5 } }, push: { particles_nb: 4 } }
-        },
-        retina_detect: true
-    });
-
-    // --- 5. Typing Effect for Hero ---
-    const roles = ["SQL | Excel | Power BI | Python"];
-    let mainTl = gsap.timeline({ repeat: -1 });
-    
-    roles.forEach(role => {
-        let tl = gsap.timeline({ repeat: 1, yoyo: true, repeatDelay: 1 });
-        tl.to('#typewriter', { duration: role.length * 0.1, text: role, ease: "none" });
-        mainTl.add(tl);
-    });
-
-    // --- 6. Initial Entrance GSAP ---
-    function initHeroAnimations() {
-        gsap.from(".reveal-up", {
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.2,
-            ease: "power3.out",
-            clearProps: "all"
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            if (hasGsap && typeof ScrollToPlugin !== 'undefined' && !prefersReducedMotion) {
+                gsap.to(window, { duration: 0.8, scrollTo: { y: 0 }, ease: 'power3.inOut' });
+            } else {
+                window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
         });
     }
 
-    // --- 7. ScrollReveal Elements using ScrollTrigger ---
-    // Sections setup
-    const revealElements = document.querySelectorAll('.reveal');
-    revealElements.forEach((el) => {
-        gsap.from(el, {
-            scrollTrigger: {
-                trigger: el,
-                start: "top 80%",
+    /* =========================================
+       Animated Typing Effect (Hero)
+    ========================================= */
+    const typingEl = document.getElementById('typing-text');
+    if (typingEl && !prefersReducedMotion) {
+        const phrases = [
+            'Turning Data into Business Decisions',
+            'Python, SQL & Excel Analytics',
+            'Multimodal NLP & Sentiment Insights',
+            'Machine Learning & BI Dashboards'
+        ];
+        let phraseIndex = 0;
+        let charIndex = phrases[0].length;
+        let isDeleting = true;
+
+        const tickTyping = () => {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                charIndex--;
+                typingEl.textContent = currentPhrase.slice(0, charIndex);
+                if (charIndex <= 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    setTimeout(tickTyping, 320);
+                    return;
+                }
+                setTimeout(tickTyping, 34);
+            } else {
+                charIndex++;
+                typingEl.textContent = currentPhrase.slice(0, charIndex);
+                if (charIndex >= currentPhrase.length) {
+                    isDeleting = true;
+                    setTimeout(tickTyping, 1900);
+                    return;
+                }
+                setTimeout(tickTyping, 58);
+            }
+        };
+
+        setTimeout(tickTyping, 1800);
+    }
+
+    /* =========================================
+       Custom Cursor (High-Performance quickTo)
+    ========================================= */
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
+
+    if (!isTouchDevice && !prefersReducedMotion && hasGsap && cursorDot && cursorOutline) {
+        document.body.classList.add('custom-cursor-active');
+
+        const moveDotX = gsap.quickTo(cursorDot, 'x', { duration: 0.04, ease: 'power2.out' });
+        const moveDotY = gsap.quickTo(cursorDot, 'y', { duration: 0.04, ease: 'power2.out' });
+        const moveOutX = gsap.quickTo(cursorOutline, 'x', { duration: 0.16, ease: 'power2.out' });
+        const moveOutY = gsap.quickTo(cursorOutline, 'y', { duration: 0.16, ease: 'power2.out' });
+
+        window.addEventListener('mousemove', (e) => {
+            moveDotX(e.clientX);
+            moveDotY(e.clientY);
+            moveOutX(e.clientX);
+            moveOutY(e.clientY);
+        }, { passive: true });
+
+        const interactiveEls = document.querySelectorAll('a, button, .premium-card, .filter-btn');
+        interactiveEls.forEach((el) => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(cursorOutline, {
+                    scale: 1.65,
+                    borderColor: 'rgba(34, 211, 238, 0.85)',
+                    duration: 0.22
+                });
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(cursorOutline, {
+                    scale: 1,
+                    borderColor: 'rgba(6, 182, 212, 0.45)',
+                    duration: 0.22
+                });
+            });
+        });
+    }
+
+    /* =========================================
+       GSAP Hero & Scroll-Triggered Section Reveals
+    ========================================= */
+    const sections = document.querySelectorAll('section[id]');
+
+    if (hasGsap && !prefersReducedMotion) {
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.25 });
+
+        heroTl
+            .fromTo('.hero-badge', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, autoAlpha: 1 })
+            .fromTo('.hero-title', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, autoAlpha: 1 }, '-=0.4')
+            .fromTo('.hero-subtitle', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, autoAlpha: 1 }, '-=0.45')
+            .fromTo('.hero-typing-wrap', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, autoAlpha: 1 }, '-=0.4')
+            .fromTo('.hero-tagline', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, autoAlpha: 1 }, '-=0.4')
+            .fromTo('.hero-buttons', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, autoAlpha: 1 }, '-=0.35')
+            .fromTo('.hero-socials', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, autoAlpha: 1 }, '-=0.35')
+            .fromTo('.hero-visual', { y: 26, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.85, autoAlpha: 1 }, '-=0.75');
+
+        sections.forEach((sec) => {
+            if (sec.id === 'home') return;
+            const reveals = sec.querySelectorAll('.gs-reveal');
+            if (reveals.length > 0) {
+                gsap.fromTo(
+                    reveals,
+                    { y: 32, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        autoAlpha: 1,
+                        duration: 0.75,
+                        stagger: 0.09,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: sec,
+                            start: 'top 84%',
+                            once: true
+                        }
+                    }
+                );
+            }
+        });
+    }
+
+    /* =========================================
+       Animated Counters
+    ========================================= */
+    const counterEls = document.querySelectorAll('.counter-num');
+    const animateCounter = (el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        if (Number.isNaN(target)) return;
+        if (prefersReducedMotion) {
+            el.textContent = String(target);
+            return;
+        }
+
+        const startVal = target > 100 ? target - 30 : 0;
+        const duration = 1100;
+        const startTime = performance.now();
+
+        const step = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(startVal + (target - startVal) * eased);
+            el.textContent = String(current);
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = String(target);
+            }
+        };
+
+        requestAnimationFrame(step);
+    };
+
+    if (counterEls.length > 0 && 'IntersectionObserver' in window) {
+        const counterObserver = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
             },
-            y: 30,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power2.out"
+            { threshold: 0.4 }
+        );
+        counterEls.forEach((el) => counterObserver.observe(el));
+    }
+
+    /* =========================================
+       Mobile Navigation Toggle
+    ========================================= */
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.querySelector('.nav-links');
+
+    const closeMobileNav = () => {
+        if (!mobileNav || !hamburger) return;
+        mobileNav.classList.remove('active');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+    };
+
+    if (hamburger && mobileNav) {
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileNav.classList.toggle('active');
+            hamburger.classList.toggle('active', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar') && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+    }
+
+    /* =========================================
+       Smooth Scrolling & Active Nav Highlighting
+    ========================================= */
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    anchorLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href');
+            if (!targetId || targetId.length <= 1) return;
+
+            const targetEl = document.querySelector(targetId);
+            if (!targetEl) return;
+
+            e.preventDefault();
+            closeMobileNav();
+
+            if (hasGsap && typeof ScrollToPlugin !== 'undefined' && !prefersReducedMotion) {
+                gsap.to(window, {
+                    duration: 0.8,
+                    scrollTo: { y: targetEl, offsetY: 75 },
+                    ease: 'power3.inOut'
+                });
+            } else {
+                const topOffset = targetEl.getBoundingClientRect().top + window.scrollY - 75;
+                window.scrollTo({ top: topOffset, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
         });
     });
 
-    // Left reveals (e.g., about image)
-    const revealLefts = document.querySelectorAll('.reveal-left');
-    revealLefts.forEach((el) => {
-        gsap.from(el, {
-            scrollTrigger: { trigger: el, start: "top 80%" },
-            x: -50, opacity: 0, duration: 1, ease: "power3.out"
-        });
-    });
+    const navItems = document.querySelectorAll('.nav-link');
+    if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navItems.forEach((item) => {
+                            item.classList.toggle('active', item.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            },
+            { rootMargin: '-40% 0px -45% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => navObserver.observe(sec));
+    }
 
-    // Right reveals
-    const revealRights = document.querySelectorAll('.reveal-right');
-    revealRights.forEach((el) => {
-        gsap.from(el, {
-            scrollTrigger: { trigger: el, start: "top 80%" },
-            x: 50, opacity: 0, duration: 1, ease: "power3.out"
-        });
-    });
-
-    // Staggered Up Reveals (Cards, Skills)
-    const projectCards = document.querySelectorAll('.project-card');
-    gsap.from(projectCards, {
-        scrollTrigger: { trigger: ".projects-grid", start: "top 80%" },
-        y: 50, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power3.out"
-    });
-
+    /* =========================================
+       Skills Category Filter
+    ========================================= */
+    const filterBtns = document.querySelectorAll('.filter-btn');
     const skillCards = document.querySelectorAll('.skill-card');
-    gsap.from(skillCards, {
-        scrollTrigger: { trigger: ".skills-grid", start: "top 80%" },
-        y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1.5)"
+
+    filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const category = btn.getAttribute('data-filter');
+
+            filterBtns.forEach((b) => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            const visibleCards = [];
+            skillCards.forEach((card) => {
+                const matches = category === 'all' || card.getAttribute('data-category') === category;
+                card.classList.toggle('is-hidden', !matches);
+                if (matches) visibleCards.push(card);
+            });
+
+            if (hasGsap && !prefersReducedMotion && visibleCards.length > 0) {
+                gsap.fromTo(
+                    visibleCards,
+                    { y: 12, opacity: 0 },
+                    { y: 0, opacity: 1, autoAlpha: 1, duration: 0.3, stagger: 0.035, ease: 'power2.out' }
+                );
+                ScrollTrigger.refresh();
+            }
+        });
     });
 
-    const certCards = document.querySelectorAll('.cert-card');
-    gsap.from(certCards, {
-        scrollTrigger: { trigger: ".cert-grid", start: "top 80%" },
-        y: 50, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out"
-    });
+    /* =========================================
+       Premium Card Glow & Subtle Tilt
+    ========================================= */
+    const cards = document.querySelectorAll('.premium-card:not(.resume-dialog)');
+    cards.forEach((card) => {
+        const glow = card.querySelector('.card-glow');
 
-    // --- 8. Specific Animations ---
-    
-    // Number Counters (About Section)
-    const counters = document.querySelectorAll('.counter');
-    counters.forEach(counter => {
-        let target = parseInt(counter.getAttribute('data-target'));
-        ScrollTrigger.create({
-            trigger: counter,
-            start: "top 85%",
-            once: true,
-            onEnter: () => {
-                gsap.to(counter, {
-                    innerHTML: target,
-                    duration: 2,
-                    snap: { innerHTML: 1 },
-                    ease: "power2.out"
+        card.addEventListener('mousemove', (e) => {
+            if (!hasGsap || prefersReducedMotion) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (glow) {
+                gsap.to(glow, {
+                    x: x - rect.width / 2,
+                    y: y - rect.height / 2,
+                    duration: 0.12,
+                    ease: 'none'
+                });
+            }
+
+            if (!isTouchDevice) {
+                const normX = (x / rect.width - 0.5) * 2;
+                const normY = (y / rect.height - 0.5) * 2;
+
+                gsap.to(card, {
+                    rotateY: normX * 4,
+                    rotateX: -normY * 4,
+                    duration: 0.4,
+                    ease: 'power2.out',
+                    transformPerspective: 1000
                 });
             }
         });
-    });
 
-    // Skill Progress Bars
-    const progressBars = document.querySelectorAll('.progress');
-    progressBars.forEach(bar => {
-        let width = bar.getAttribute('data-width');
-        ScrollTrigger.create({
-            trigger: bar.closest('.skills-grid'),
-            start: "top 75%",
-            once: true,
-            onEnter: () => {
-                bar.style.width = width;
+        card.addEventListener('mouseleave', () => {
+            if (!hasGsap || prefersReducedMotion) return;
+            if (glow) gsap.to(glow, { x: 0, y: 0, duration: 0.3 });
+            if (!isTouchDevice) {
+                gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.45, ease: 'power2.out' });
             }
         });
     });
 
-    // Timeline Fill Line
-    const timelineLine = document.querySelector('.timeline-line');
-    if (timelineLine) {
-        gsap.to(timelineLine, {
-            scrollTrigger: {
-                trigger: ".timeline-container",
-                start: "top center",
-                end: "bottom center",
-                scrub: true
-            },
-            "--after-height": "100%", // We modify variable or pseudo directly using GSAP plugin standard approaches
-            onUpdate: function() {
-                // Manually updating pseudo via inline style since GSAP can't directly target pseudo without css var
-                timelineLine.style.setProperty('--after-height', this.progress() * 100 + '%');
-            }
+    /* =========================================
+       Magnetic Button Hover Effect
+    ========================================= */
+    const magneticButtons = document.querySelectorAll('.btn:not(.btn-outline-status)');
+    if (!isTouchDevice && !prefersReducedMotion && hasGsap) {
+        magneticButtons.forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const bx = e.clientX - rect.left - rect.width / 2;
+                const by = e.clientY - rect.top - rect.height / 2;
+
+                gsap.to(btn, { x: bx * 0.18, y: by * 0.18, duration: 0.28, ease: 'power3.out' });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.35)' });
+            });
         });
-        // We ensure css variable is used in stylesheet
-        timelineLine.style.cssText = `
-            &::after { height: var(--after-height, 0%); }
-        `;
-        // Better way to handle pseudo line fill:
-        // Already styled height: 0% in css. Let's add a div inside if needed, or stick to ScrollTrigger scrub on a span
     }
 
-    // Modal Logic
-    const modal = document.getElementById("certModal");
-    const modalImg = document.getElementById("certImage");
-    const captionText = document.getElementById("certCaption");
-    const closeModal = document.querySelector(".close-modal");
+    /* =========================================
+       Resume Modal (Preview & Print to PDF)
+    ========================================= */
+    const openResumeBtn = document.getElementById('open-resume-btn');
+    const resumeModal = document.getElementById('resume-modal');
+    const printResumeBtn = document.getElementById('print-resume-btn');
+    const closeResumeTriggers = document.querySelectorAll('[data-close-resume]');
 
-    window.openCertModal = function(imgSrc, caption) {
-        modal.style.display = "flex"; // Use flex to center
-        // small timeout to allow display:flex to apply before adding class for transition
-        setTimeout(() => {
-            modal.classList.add("show");
-        }, 10);
-        modalImg.src = imgSrc;
-        captionText.innerHTML = caption;
+    const closeResumeModal = () => {
+        if (!resumeModal) return;
+        resumeModal.hidden = true;
+        document.body.style.overflow = '';
     };
 
-    if (closeModal) {
-        closeModal.onclick = function() {
-            modal.classList.remove("show");
-            setTimeout(() => {
-                modal.style.display = "none";
-            }, 300); // match transition duration
-        };
+    if (openResumeBtn && resumeModal) {
+        openResumeBtn.addEventListener('click', () => {
+            resumeModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeResumeTriggers.forEach((el) => el.addEventListener('click', closeResumeModal));
     }
 
-    window.onclick = function(event) {
-        if (event.target === modal) {
-            modal.classList.remove("show");
-            setTimeout(() => {
-                modal.style.display = "none";
-            }, 300);
+    if (printResumeBtn) {
+        printResumeBtn.addEventListener('click', () => {
+            window.print();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileNav();
+            closeResumeModal();
         }
-    };
+    });
 
-    // Set Copyright Year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    /* =========================================
+       Copy-to-Clipboard Buttons
+    ========================================= */
+    const copyBtns = document.querySelectorAll('.copy-btn');
+    copyBtns.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy');
+            if (!text) return;
+            try {
+                await navigator.clipboard.writeText(text);
+                const icon = btn.querySelector('i');
+                btn.classList.add('copied');
+                if (icon) icon.className = 'fas fa-check';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    if (icon) icon.className = 'far fa-copy';
+                }, 1800);
+            } catch {
+                // Clipboard unavailable in restricted context; anchor link remains usable.
+            }
+        });
+    });
 
+    /* =========================================
+       Static Contact Form (Mailto Composer)
+    ========================================= */
+    const form = document.getElementById('contact-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('.submit-btn');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const senderName = nameInput ? nameInput.value.trim() : '';
+            const senderEmail = emailInput ? emailInput.value.trim() : '';
+            const messageBody = messageInput ? messageInput.value.trim() : '';
+
+            const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName || 'Visitor'}`);
+            const body = encodeURIComponent(`Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${messageBody}`);
+
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Opening Email Client...';
+            btn.disabled = true;
+
+            window.location.href = `mailto:adrajameet7805@gmail.com?subject=${subject}&body=${body}`;
+            form.reset();
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }, 2500);
+        });
+    }
 });

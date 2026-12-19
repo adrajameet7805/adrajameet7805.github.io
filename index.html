@@ -2,479 +2,1010 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-width=1.0">
-    <title>Meet | Aspiring Data Analyst</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adraja Meet | Aspiring Data Analyst Portfolio</title>
+    <meta name="description" content="Portfolio of Adraja Meet, an Aspiring Data Analyst skilled in Python, SQL, Excel, Power BI, Machine Learning, and NLP. Explore projects, education, technical skills, and certifications.">
+    <meta name="keywords" content="Adraja Meet, Data Analyst, Python, SQL, Excel, Power BI, Pandas, NumPy, Matplotlib, Portfolio, Gandhinagar">
+    <meta name="author" content="Adraja Meet">
+    <meta property="og:title" content="Adraja Meet | Aspiring Data Analyst Portfolio">
+    <meta property="og:description" content="Aspiring Data Analyst | Python | SQL | Excel | Power BI. Explore projects, technical skills, education, and certifications.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="loader-content">
-            <div class="loader-text" id="loader-text">0%</div>
-            <div class="loader-bar-container">
-                <div class="loader-bar" id="loader-bar"></div>
+<body class="dark-theme">
+    <!-- Loading Screen -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-inner">
+            <div class="loader-brand">AM<span>.</span></div>
+            <div class="loader-bar-track">
+                <div class="loader-bar-fill"></div>
             </div>
+            <span class="loader-caption">Initializing Analytics Portfolio...</span>
         </div>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">M<span>.</span></div>
-        <ul class="nav-links">
-            <li><a href="#home" class="hover-target">Home</a></li>
-            <li><a href="#about" class="hover-target">About</a></li>
-            <li><a href="#skills" class="hover-target">Skills</a></li>
-            <li><a href="#projects" class="hover-target">Projects</a></li>
-            <li><a href="#certifications" class="hover-target">Certifications</a></li>
-            <li><a href="#timeline" class="hover-target">Journey</a></li>
-            <li><a href="#contact" class="hover-target">Contact</a></li>
-        </ul>
-        <div class="hamburger hover-target">
-            <i class="fas fa-bars"></i>
-        </div>
-    </nav>
+    <!-- Custom Cursor (Desktop fine pointer) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#timeline">Journey</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </div>
+    <!-- Ambient Background Lighting & Subtle Tech Grid -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="ambient-bg" aria-hidden="true"></div>
+    <div class="bg-gradient bg-gradient-1" aria-hidden="true"></div>
+    <div class="bg-gradient bg-gradient-2" aria-hidden="true"></div>
+    <div class="bg-gradient bg-gradient-3" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div id="particles-js"></div>
-        <div class="hero-content">
-            <p class="greeting reveal-up">Welcome to my world</p>
-            <h1 class="reveal-up">Hi, I'm <span class="gradient-text">Meet Adraja</span><br>Aspiring Data Analyst</h1>
-            <h2 class="typing-container reveal-up"><span id="typewriter"></span><span class="cursor-blink">|</span></h2>
-
-            <div class="hero-btns reveal-up">
-                <a href="#projects" class="btn btn-primary hover-target">View Projects <i class="fas fa-arrow-right"></i></a>
-                <a href="#contact" class="btn btn-secondary hover-target">Contact Me</a>
+    <!-- Floating Navigation Bar -->
+    <header class="header">
+        <nav class="navbar" id="navbar" aria-label="Main navigation">
+            <div class="logo">
+                <a href="#home" aria-label="Adraja Meet Home">
+                    <span class="logo-mark">AM</span><span class="logo-dot">.</span>
+                </a>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-            <p>Scroll Down</p>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="section-title reveal">
-                <h2>About <span class="gradient-text">Me</span></h2>
-                <div class="underline"></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#contact" class="nav-cta">Hire Me</a>
+                <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
             </div>
-            <div class="about-content">
-                <div class="about-image reveal-left hover-target">
-                    <!-- Placeholder using a tech illustration -->
-                    <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800&auto=format&fit=crop" alt="Meet | Developer & Analyst">
-                    <div class="image-backdrop"></div>
-                </div>
-                <div class="about-text reveal-right">
-                    <h3>Data Analyst</h3>
-                    <p>I am a Data Analyst student currently in the 6th semester of my college program. I completed my 10th in 2021 and 12th in 2023. I am expected to graduate in 2027. I am developing skills in data analysis and business intelligence tools.</p>
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <h4 class="counter" data-target="3">0</h4>
-                            <p>Years of College</p>
-                        </div>
-                        <div class="stat-item">
-                            <h4 class="counter" data-target="2">0</h4>
-                            <p>Projects Completed</p>
-                        </div>
-                        <div class="stat-item">
-                            <h4 class="counter" data-target="100">0</h4>
-                            <p>Coffee Cups</p>
-                        </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero section-padding">
+            <!-- Subtle Animated Data Visualization Background Layer -->
+            <div class="hero-viz-bg" aria-hidden="true">
+                <svg class="hero-chart-svg" viewBox="0 0 1200 420" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="heroLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.15"/>
+                            <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+                        </linearGradient>
+                        <linearGradient id="heroAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.14"/>
+                            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="chart-area" d="M0,330 C160,290 240,210 380,235 C520,260 610,140 760,165 C900,190 1040,85 1200,110 L1200,420 L0,420 Z" fill="url(#heroAreaGrad)"/>
+                    <path class="chart-line" d="M0,330 C160,290 240,210 380,235 C520,260 610,140 760,165 C900,190 1040,85 1200,110" fill="none" stroke="url(#heroLineGrad)" stroke-width="2.5"/>
+                    <circle class="chart-node" cx="380" cy="235" r="4" fill="#22d3ee"/>
+                    <circle class="chart-node" cx="760" cy="165" r="4" fill="#3b82f6"/>
+                    <circle class="chart-node" cx="1040" cy="105" r="4" fill="#22d3ee"/>
+                </svg>
+            </div>
+
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge gs-reveal">
+                        <span class="badge-dot" aria-hidden="true"></span>
+                        Open to Data Analyst Roles &amp; Internships
+                    </div>
+
+                    <h1 class="hero-title gs-reveal">
+                        Hi, I'm <span class="gradient-highlight">Adraja Meet.</span>
+                    </h1>
+
+                    <p class="hero-subtitle gs-reveal">
+                        Aspiring Data Analyst <span class="sep">|</span> Python <span class="sep">|</span> SQL <span class="sep">|</span> Excel <span class="sep">|</span> Power BI
+                    </p>
+
+                    <div class="hero-typing-wrap gs-reveal" aria-live="polite">
+                        <span class="typing-prefix">&gt;_</span>
+                        <span id="typing-text" class="typing-text">Turning Data into Business Decisions</span>
+                        <span class="typing-cursor" aria-hidden="true"></span>
+                    </div>
+
+                    <p class="hero-tagline gs-reveal">
+                        Data Analyst with hands-on experience in Python, SQL, and Excel. Seeking a role where I can use data to support better business decisions.
+                    </p>
+
+                    <div class="hero-buttons gs-reveal">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-compass" aria-hidden="true"></i> Explore My Work
+                        </a>
+                        <button type="button" id="open-resume-btn" class="btn btn-secondary">
+                            <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download Resume
+                        </button>
+                    </div>
+
+                    <div class="hero-socials gs-reveal" aria-label="Social Links">
+                        <a href="https://www.linkedin.com/in/meet-adraja-a20174284/" target="_blank" rel="noopener noreferrer" class="hero-social-btn" aria-label="LinkedIn Profile">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/adrajameet7805" target="_blank" rel="noopener noreferrer" class="hero-social-btn" aria-label="GitHub Profile">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <span class="hero-location-pill">
+                            <i class="fas fa-location-dot" aria-hidden="true"></i> Gandhinagar, Gujarat, India
+                        </span>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section bg-light">
-        <div class="container">
-            <div class="section-title reveal">
-                <h2>My <span class="gradient-text">Skills</span></h2>
-                <div class="underline"></div>
-            </div>
-            <div class="skills-grid">
-                <!-- Skill Cards -->
-                <div class="skill-card reveal-up hover-target" data-delay="0">
-                    <div class="skill-icon"><i class="fab fa-python"></i></div>
-                    <h3>Python</h3>
-                    <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
-                </div>
-                <div class="skill-card reveal-up hover-target" data-delay="0.1">
-                    <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
-                    <h3>Power BI</h3>
-                    <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
-                </div>
-                <div class="skill-card reveal-up hover-target" data-delay="0.2">
-                    <div class="skill-icon"><i class="fas fa-database"></i></div>
-                    <h3>SQL</h3>
-                    <div class="progress-bar"><div class="progress" data-width="75%"></div></div>
-                </div>
-                <div class="skill-card reveal-up hover-target" data-delay="0.3">
-                    <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
-                    <h3>Excel</h3>
-                    <div class="progress-bar"><div class="progress" data-width="90%"></div></div>
-                </div>
-                <div class="skill-card reveal-up hover-target" data-delay="0.4">
-                    <div class="skill-icon"><i class="fas fa-robot"></i></div>
-                    <h3>AI (Moderate)</h3>
-                    <div class="progress-bar"><div class="progress" data-width="60%"></div></div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <!-- Right Column: Profile Image Area & Live Telemetry Card -->
+                <div class="hero-visual gs-reveal">
+                    <div class="profile-showcase premium-card">
+                        <div class="card-glow" aria-hidden="true"></div>
+                        <div class="profile-card-header">
+                            <div class="window-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="profile-card-tag">analyst_profile.py</span>
+                        </div>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <div class="section-title reveal">
-                <h2>Featured <span class="gradient-text">Projects</span></h2>
-                <div class="underline"></div>
-            </div>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card reveal-up hover-target" data-delay="0">
-                    <div class="project-img">
-                        <!-- Project preview image placeholder -->
-                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" alt="Gurgaon Real Estate Market Analysis">
-                        <div class="project-overlay">
-                            <div class="project-links project-buttons">
-                                <a href="https://www.kaggle.com/datasets/nikhilmehrahr26/gurgaon-real-estate-dataset" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Dataset</a>
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="background: rgba(15, 23, 42, 0.8); color: white;">View Project</a>
+                        <div class="profile-avatar-stage">
+                            <div class="avatar-orbit-ring" aria-hidden="true"></div>
+                            <div class="avatar-frame">
+                                <!-- Stylized Vector Analyst Portrait / Monogram Avatar -->
+                                <svg class="avatar-svg" viewBox="0 0 200 200" role="img" aria-label="Adraja Meet Profile Illustration">
+                                    <defs>
+                                        <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#0f172a"/>
+                                            <stop offset="100%" stop-color="#082f49"/>
+                                        </linearGradient>
+                                        <linearGradient id="avatarAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#2563eb"/>
+                                            <stop offset="100%" stop-color="#06b6d4"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="100" cy="100" r="96" fill="url(#avatarBg)"/>
+                                    <circle cx="100" cy="76" r="32" fill="url(#avatarAccent)" opacity="0.9"/>
+                                    <path d="M40,174 C44,132 72,116 100,116 C128,116 156,132 160,174" fill="url(#avatarAccent)" opacity="0.82"/>
+                                    <text x="100" y="85" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="24" fill="#ffffff">AM</text>
+                                </svg>
+                            </div>
+                            <div class="avatar-status-chip">
+                                <span class="status-dot" aria-hidden="true"></span> B.E. IT &bull; 2023–2027
+                            </div>
+                        </div>
+
+                        <div class="profile-identity">
+                            <h2>Adraja Meet</h2>
+                            <p>Aspiring Data Analyst</p>
+                        </div>
+
+                        <!-- Mini Analytics Card Strip -->
+                        <div class="profile-mini-viz">
+                            <div class="mini-viz-header">
+                                <span>Core Focus Stack</span>
+                                <span class="mono-tag">Python &bull; SQL &bull; BI</span>
+                            </div>
+                            <div class="mini-sparkline" aria-hidden="true">
+                                <span style="--h: 38%"></span>
+                                <span style="--h: 62%"></span>
+                                <span style="--h: 50%"></span>
+                                <span style="--h: 78%"></span>
+                                <span style="--h: 65%"></span>
+                                <span style="--h: 92%"></span>
+                                <span style="--h: 84%"></span>
                             </div>
                         </div>
                     </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3>Gurgaon Real Estate Market Analysis</h3>
-                            <span class="project-year">2026</span>
-                        </div>
-                        <p>Analyze Gurgaon real estate market trends using Python and Pandas. The project explores property prices, location distribution, and key market insights using data analysis techniques.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Pandas</span>
-                            <span>Data Visualization</span>
-                        </div>
+
+                    <!-- Floating Data Pill Badges -->
+                    <div class="floating-chip chip-top" aria-hidden="true">
+                        <i class="fab fa-python"></i>
+                        <span>Pandas &bull; NumPy</span>
+                    </div>
+                    <div class="floating-chip chip-bottom" aria-hidden="true">
+                        <i class="fas fa-database"></i>
+                        <span>SQL &bull; Excel &bull; Power BI</span>
                     </div>
                 </div>
-                <!-- Project 2 -->
-                <div class="project-card reveal-up hover-target" data-delay="0.2">
-                    <div class="project-img">
-                        <!-- Project preview image placeholder -->
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Global Airbnb Performance Dashboard">
-                        <div class="project-overlay">
-                            <div class="project-links project-buttons">
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Dataset</a>
-                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="background: rgba(15, 23, 42, 0.8); color: white;">View Project</a>
+            </div>
+        </section>
+
+        <!-- About Section with Animated Counters -->
+        <section id="about" class="about section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-subtitle">Introduction</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+
+            <div class="about-bento">
+                <div class="about-main-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="objective-banner">
+                        <span class="objective-kicker"><i class="fas fa-bullseye" aria-hidden="true"></i> Career Objective</span>
+                        <p>
+                            Data Analyst with hands-on experience in Python, SQL, and Excel. Seeking a role where I can use data to support better business decisions.
+                        </p>
+                    </div>
+
+                    <div class="about-narrative">
+                        <p>
+                            I am <strong>Adraja Meet</strong>, an Information Technology undergraduate (B.E., 2023–2027) at <strong>LDRP Institute of Technology and Research (LDRP-ITR)</strong> in Gandhinagar, Gujarat, India.
+                        </p>
+                        <p>
+                            My primary focus lies at the intersection of <strong>data analytics</strong>, <strong>machine learning</strong>, and <strong>business intelligence</strong>—cleaning and querying datasets, exploring behavioral and market trends, and building practical analytical applications that turn complex information into clear, decision-ready insights.
+                        </p>
+                    </div>
+
+                    <div class="focus-pillars">
+                        <div class="pillar-item">
+                            <div class="pillar-icon"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Data Analytics</h3>
+                                <p>Data wrangling, exploratory analysis, and structured querying with Python, Pandas, SQL, and Excel.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-item">
+                            <div class="pillar-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Machine Learning &amp; NLP</h3>
+                                <p>Applied predictive modeling and multimodal emotion analysis using Scikit-learn, DistilBERT, Whisper, and DeepFace.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-item">
+                            <div class="pillar-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Business Intelligence</h3>
+                                <p>Interactive Streamlit dashboards, Matplotlib visualizations, Google Sheets, and foundational Power BI reporting.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3>Global Airbnb Performance Dashboard</h3>
-                            <span class="project-year">2026</span>
-                        </div>
-                        <p>Developed an interactive Power BI dashboard to analyze global Airbnb performance including revenue trends, booking patterns, and regional insights. Includes interactive filters and KPI cards.</p>
-                        <div class="project-tags">
-                            <span>Power BI</span>
-                            <span>Data Visualization</span>
-                            <span>Business Intelligence</span>
-                        </div>
-                    </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="section">
-        <div class="container">
-            <div class="section-title reveal">
-                <h2>My <span class="gradient-text">Certifications</span></h2>
-                <div class="underline"></div>
-            </div>
-            <div class="cert-grid">
-                <!-- Certificate 1 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/python_data_science.jpg', 'Python for Data Science - IIT Madras')">
-                        <img src="assets/certificates/Screenshot (942).png" alt="Python for Data Science" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
+                <!-- Right Side: Real Animated Counters & Personal Info -->
+                <div class="about-side-column">
+                    <div class="counters-grid gs-reveal">
+                        <div class="counter-card premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="counter-value"><span class="counter-num" data-target="4">4</span></div>
+                            <span class="counter-label">Portfolio Projects</span>
+                        </div>
+                        <div class="counter-card premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="counter-value"><span class="counter-num" data-target="3">3</span></div>
+                            <span class="counter-label">Certifications</span>
+                        </div>
+                        <div class="counter-card premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="counter-value"><span class="counter-num" data-target="15">15</span></div>
+                            <span class="counter-label">Skills &amp; Tools</span>
+                        </div>
+                        <div class="counter-card premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="counter-value"><span class="counter-num" data-target="2027">2027</span></div>
+                            <span class="counter-label">B.E. IT Graduation</span>
                         </div>
                     </div>
-                    <div class="cert-info">
-                        <h3>Python for Data Science</h3>
-                        <h4>IIT Madras – NPTEL</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jul–Aug 2025</p>
-                        <div class="cert-tags">
-                            <span>Python</span>
-                            <span>Data Science</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 2 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.1">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/gcp_beginners.jpg', 'Google Cloud Platform for Beginners - Great Learning')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 081958.png" alt="Google Cloud Platform for Beginners" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Google Cloud Platform for Beginners</h3>
-                        <h4>Great Learning</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 11, 2026</p>
-                        <div class="cert-tags">
-                            <span>GCP</span>
-                            <span>Cloud Computing</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 3 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.2">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/deloitte.jpg', 'Data Analytics Job Simulation - Deloitte (Forage)')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 081920.png" alt="Data Analytics Job Simulation" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Data Analytics Job Simulation</h3>
-                        <h4>Deloitte (Forage)</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 11, 2026</p>
-                        <div class="cert-tags">
-                            <span>Data Analytics</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 4 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.3">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/intro_data_analytics.jpg', 'Introduction to Career Skills in Data Analytics - LinkedIn Learning')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 081945.png" alt="Introduction to Career Skills in Data Analytics" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Introduction to Career Skills in Data Analytics</h3>
-                        <h4>LinkedIn Learning</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 12, 2026</p>
-                        <div class="cert-tags">
-                            <span>Data Analytics</span>
-                            <span>Career Skills</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 5 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.4">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/data_analytics_foundations.jpg', 'Learning Data Analytics: Foundations - LinkedIn Learning')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 081933.png" alt="Learning Data Analytics: Foundations" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Learning Data Analytics: Foundations</h3>
-                        <h4>LinkedIn Learning</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 13, 2026</p>
-                        <div class="cert-tags">
-                            <span>Data Analytics</span>
-                            <span>Foundations</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 6 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.5">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/career_essentials_data_analysis.jpg', 'Career Essentials in Data Analysis - Microsoft & LinkedIn Learning')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 082036.png" alt="Career Essentials in Data Analysis" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Career Essentials in Data Analysis</h3>
-                        <h4>Microsoft & LinkedIn Learning</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 17, 2026</p>
-                        <div class="cert-tags">
-                            <span>Data Analysis</span>
-                            <span>Career Essentials</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 7 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.6">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/data_visualization_storytelling.jpg', 'Data Visualization: Storytelling - LinkedIn Learning')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 082011.png" alt="Data Visualization: Storytelling" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Data Visualization: Storytelling</h3>
-                        <h4>LinkedIn Learning</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Jan 25, 2026</p>
-                        <div class="cert-tags">
-                            <span>Data Visualization</span>
-                            <span>Storytelling</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Certificate 8 -->
-                <div class="cert-card reveal-up hover-target" data-delay="0.7">
-                    <div class="cert-img-wrapper" onclick="openCertModal('assets/certificates/sql_data_reporting.jpg', 'SQL: Data Reporting and Analysis - LinkedIn Learning')">
-                        <img src="assets/certificates/Screenshot 2026-03-16 082023.png" alt="SQL: Data Reporting and Analysis" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop';">
-                        <div class="cert-overlay">
-                            <i class="fas fa-search-plus"></i> View Certificate
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>SQL: Data Reporting and Analysis</h3>
-                        <h4>LinkedIn Learning</h4>
-                        <p class="cert-date"><i class="far fa-calendar-alt"></i> Feb 7, 2026</p>
-                        <div class="cert-tags">
-                            <span>SQL</span>
-                            <span>Data Reporting</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Timeline Section -->
-    <section id="timeline" class="section bg-light">
-        <div class="container">
-            <div class="section-title reveal">
-                <h2>My <span class="gradient-text">Journey</span></h2>
-                <div class="underline"></div>
+                    <div class="quick-profile-card premium-card gs-reveal">
+                        <div class="card-glow" aria-hidden="true"></div>
+                        <h3>Quick Details</h3>
+                        <ul class="quick-details-list">
+                            <li>
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                <span><strong>Name:</strong> Adraja Meet</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                                <span><strong>Location:</strong> Gandhinagar, Gujarat, India</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span><strong>Email:</strong> <a href="mailto:adrajameet7805@gmail.com">adrajameet7805@gmail.com</a></span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                                <span><strong>Phone:</strong> <a href="tel:+917043421395">7043421395</a></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <div class="timeline-container">
-                <div class="timeline-line"></div>
+        </section>
+
+        <!-- Education Section (Vertical Timeline) -->
+        <section id="education" class="education section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-subtitle">Academic Journey</span>
+                <h2 class="section-title">Education</h2>
+            </div>
+
+            <div class="v-timeline">
                 <!-- Timeline Item 1 -->
-                <div class="timeline-item reveal-left">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content hover-target">
-                        <div class="date">2027</div>
-                        <h3>Expected Graduation</h3>
-                        <h4>College Program</h4>
-                        <p>Will complete my college education with specialized skills in Data Analytics.</p>
+                <article class="v-timeline-item gs-reveal">
+                    <div class="v-timeline-marker" aria-hidden="true">
+                        <span class="v-timeline-dot active-dot"></span>
                     </div>
-                </div>
+                    <div class="v-timeline-card premium-card">
+                        <div class="card-glow" aria-hidden="true"></div>
+                        <div class="v-timeline-meta">
+                            <span class="edu-year"><i class="far fa-calendar-alt" aria-hidden="true"></i> 2023–2027</span>
+                            <span class="edu-badge edu-badge-active">Currently Pursuing</span>
+                        </div>
+                        <h3>B.E. – Information Technology</h3>
+                        <p class="edu-institution">
+                            <i class="fas fa-university" aria-hidden="true"></i> LDRP Institute of Technology and Research (LDRP-ITR), Gandhinagar.
+                        </p>
+                    </div>
+                </article>
+
                 <!-- Timeline Item 2 -->
-                <div class="timeline-item reveal-right">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content hover-target">
-                        <div class="date">2026</div>
-                        <h3>6th Semester Student</h3>
-                        <h4>Data Analytics</h4>
-                        <p>Currently in 6th semester learning Data Analytics and honing my skills in business intelligence.</p>
+                <article class="v-timeline-item gs-reveal">
+                    <div class="v-timeline-marker" aria-hidden="true">
+                        <span class="v-timeline-dot"></span>
                     </div>
-                </div>
+                    <div class="v-timeline-card premium-card">
+                        <div class="card-glow" aria-hidden="true"></div>
+                        <div class="v-timeline-meta">
+                            <span class="edu-year"><i class="far fa-calendar-alt" aria-hidden="true"></i> 2023</span>
+                            <span class="edu-score">Score: 50.76%</span>
+                        </div>
+                        <h3>Higher Secondary (12th) – Science</h3>
+                        <p class="edu-institution">
+                            <i class="fas fa-school" aria-hidden="true"></i> Gujarat Board
+                        </p>
+                    </div>
+                </article>
+
                 <!-- Timeline Item 3 -->
-                <div class="timeline-item reveal-left">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content hover-target">
-                        <div class="date">2023</div>
-                        <h3>Completed 12th & Started College</h3>
-                        <h4>Higher Education</h4>
-                        <p>Successfully completed 12th grade and started my degree college program.</p>
+                <article class="v-timeline-item gs-reveal">
+                    <div class="v-timeline-marker" aria-hidden="true">
+                        <span class="v-timeline-dot"></span>
+                    </div>
+                    <div class="v-timeline-card premium-card">
+                        <div class="card-glow" aria-hidden="true"></div>
+                        <div class="v-timeline-meta">
+                            <span class="edu-year"><i class="far fa-calendar-alt" aria-hidden="true"></i> 2021</span>
+                            <span class="edu-score">Score: 85.5%</span>
+                        </div>
+                        <h3>Secondary (10th)</h3>
+                        <p class="edu-institution">
+                            <i class="fas fa-book-open" aria-hidden="true"></i> Gujarat Board
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="skills section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-subtitle">Technical Stack</span>
+                <h2 class="section-title">Skills &amp; Tools</h2>
+            </div>
+
+            <div class="skills-filter gs-reveal" role="tablist" aria-label="Filter skills by category">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="filter-btn" data-filter="languages" role="tab" aria-selected="false">Programming</button>
+                <button type="button" class="filter-btn" data-filter="libraries" role="tab" aria-selected="false">Libraries</button>
+                <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">BI &amp; Spreadsheets</button>
+                <button type="button" class="filter-btn" data-filter="ai-nlp" role="tab" aria-selected="false">AI / NLP</button>
+                <button type="button" class="filter-btn" data-filter="dev-tools" role="tab" aria-selected="false">Developer Tools</button>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Core Data Analyst Stack -->
+                <div class="skill-card premium-card gs-reveal" data-category="languages">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fab fa-python" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Programming</span>
+                        <h3>Python</h3>
+                    </div>
+                    <span class="skill-chip">Core</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="languages">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Programming</span>
+                        <h3>SQL</h3>
+                    </div>
+                    <span class="skill-chip">Core</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="tools">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-file-excel" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Spreadsheets</span>
+                        <h3>Microsoft Excel</h3>
+                    </div>
+                    <span class="skill-chip">Core</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="tools">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-chart-bar" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">BI &amp; Reporting</span>
+                        <h3>Power BI (Basic)</h3>
+                    </div>
+                    <span class="skill-chip">BI</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="libraries">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Data Library</span>
+                        <h3>Pandas</h3>
+                    </div>
+                    <span class="skill-chip">Analysis</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="libraries">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-cubes" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Data Library</span>
+                        <h3>NumPy</h3>
+                    </div>
+                    <span class="skill-chip">Arrays</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="libraries">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-chart-area" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Visualization</span>
+                        <h3>Matplotlib</h3>
+                    </div>
+                    <span class="skill-chip">Charts</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="dev-tools">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fab fa-git-alt" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Version Control</span>
+                        <h3>Git</h3>
+                    </div>
+                    <span class="skill-chip">Workflow</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="dev-tools">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fab fa-github" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Collaboration</span>
+                        <h3>GitHub</h3>
+                    </div>
+                    <span class="skill-chip">Repos</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="tools">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-table" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">Spreadsheets</span>
+                        <h3>Google Sheets</h3>
+                    </div>
+                    <span class="skill-chip">Cloud</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="ai-nlp">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">AI / NLP</span>
+                        <h3>HuggingFace Transformers</h3>
+                    </div>
+                    <span class="skill-chip">NLP</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="ai-nlp">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">AI / NLP</span>
+                        <h3>DistilBERT</h3>
+                    </div>
+                    <span class="skill-chip">Text</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="ai-nlp">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-microphone" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">AI / Speech</span>
+                        <h3>Whisper</h3>
+                    </div>
+                    <span class="skill-chip">Audio</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="ai-nlp">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-face-smile" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">AI / Vision</span>
+                        <h3>DeepFace</h3>
+                    </div>
+                    <span class="skill-chip">Video</span>
+                </div>
+
+                <div class="skill-card premium-card gs-reveal" data-category="dev-tools">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                    <div class="skill-info">
+                        <span class="skill-cat">IDE</span>
+                        <h3>VS Code</h3>
+                    </div>
+                    <span class="skill-chip">Editor</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Showcase Section -->
+        <section id="projects" class="projects section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-subtitle">Selected Work</span>
+                <h2 class="section-title">Project Showcase</h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: Twitter Sentiment Analysis Dashboard -->
+                <article class="project-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="project-preview preview-sentiment">
+                        <div class="preview-topbar">
+                            <span class="semester-badge">Semester 6</span>
+                            <span class="status-badge status-completed"><i class="fas fa-check-circle" aria-hidden="true"></i> Completed</span>
+                        </div>
+                        <div class="preview-mockup" aria-hidden="true">
+                            <div class="mockup-pills">
+                                <span><i class="fas fa-align-left"></i> Text</span>
+                                <span><i class="fas fa-microphone"></i> Audio</span>
+                                <span><i class="fas fa-video"></i> Video</span>
+                            </div>
+                            <div class="mockup-chart-row">
+                                <svg class="mockup-wave" viewBox="0 0 220 56" fill="none">
+                                    <path d="M4,42 C28,42 36,14 60,18 C84,22 96,46 122,30 C148,14 166,10 190,22 C202,28 210,16 216,12" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+                                    <circle cx="60" cy="18" r="3.5" fill="#3b82f6"/>
+                                    <circle cx="122" cy="30" r="3.5" fill="#22d3ee"/>
+                                    <circle cx="190" cy="22" r="3.5" fill="#3b82f6"/>
+                                </svg>
+                                <div class="mockup-bars">
+                                    <div class="m-bar"><span style="width: 82%"></span></div>
+                                    <div class="m-bar"><span style="width: 58%"></span></div>
+                                    <div class="m-bar"><span style="width: 70%"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-content">
+                        <h3>Twitter Sentiment Analysis Dashboard</h3>
+                        <p>
+                            AI-powered sentiment analysis dashboard supporting text, audio, and video input modalities. Detects emotions using HuggingFace DistilBERT for NLP, OpenAI Whisper for speech recognition, and DeepFace for facial emotion detection. Features batch analysis, interactive analytics dashboard, and secure admin login panel.
+                        </p>
+                        <div class="project-tools">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Streamlit</span>
+                            <span class="tech-tag">DistilBERT</span>
+                            <span class="tech-tag">Whisper</span>
+                            <span class="tech-tag">DeepFace</span>
+                            <span class="tech-tag">NLP</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/adrajameet7805/Twitter-Sentiment-analysis.git" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <i class="fab fa-github" aria-hidden="true"></i> View GitHub Repo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Indian Car Recommendation Engine -->
+                <article class="project-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="project-preview preview-cars">
+                        <div class="preview-topbar">
+                            <span class="semester-badge">Semester 6</span>
+                            <span class="status-badge status-completed"><i class="fas fa-check-circle" aria-hidden="true"></i> Completed</span>
+                        </div>
+                        <div class="preview-mockup" aria-hidden="true">
+                            <div class="mockup-pills">
+                                <span>Random Forest</span>
+                                <span>KNN</span>
+                                <span>Linear Reg.</span>
+                            </div>
+                            <div class="mockup-scatter">
+                                <svg viewBox="0 0 240 62" fill="none">
+                                    <line x1="12" y1="54" x2="228" y2="54" stroke="rgba(148,163,184,0.25)" stroke-width="1"/>
+                                    <line x1="12" y1="8" x2="12" y2="54" stroke="rgba(148,163,184,0.25)" stroke-width="1"/>
+                                    <path d="M18,48 L224,14" stroke="rgba(6,182,212,0.5)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <circle cx="42" cy="44" r="4" fill="#3b82f6"/>
+                                    <circle cx="76" cy="36" r="5" fill="#22d3ee"/>
+                                    <circle cx="115" cy="33" r="4" fill="#3b82f6"/>
+                                    <circle cx="148" cy="24" r="5" fill="#22d3ee"/>
+                                    <circle cx="188" cy="20" r="4.5" fill="#38bdf8"/>
+                                    <circle cx="212" cy="14" r="4" fill="#22d3ee"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-content">
+                        <h3>Indian Car Recommendation Engine</h3>
+                        <p>
+                            ML-powered web application that helps users find the best used cars in India based on their preferences. Analyzes market data, evaluates price fairness, and recommends vehicles using machine learning models. Built with Streamlit for an interactive, user-friendly interface with real-time recommendations.
+                        </p>
+                        <div class="project-tools">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Streamlit</span>
+                            <span class="tech-tag">Random Forest</span>
+                            <span class="tech-tag">KNN</span>
+                            <span class="tech-tag">Linear Regression</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/adrajameet7805/car-recommendation-system.git" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <i class="fab fa-github" aria-hidden="true"></i> View GitHub Repo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Smart Procurement ERP System -->
+                <article class="project-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="project-preview preview-erp">
+                        <div class="preview-topbar">
+                            <span class="semester-badge">Semester 7</span>
+                            <span class="status-badge status-completed"><i class="fas fa-check-circle" aria-hidden="true"></i> Completed</span>
+                        </div>
+                        <div class="preview-mockup" aria-hidden="true">
+                            <div class="erp-flow">
+                                <div class="erp-node"><i class="fas fa-file-invoice"></i><span>Request</span></div>
+                                <div class="erp-connector"></div>
+                                <div class="erp-node"><i class="fas fa-handshake"></i><span>Vendors</span></div>
+                                <div class="erp-connector"></div>
+                                <div class="erp-node"><i class="fas fa-boxes-stacked"></i><span>Orders</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-content">
+                        <h3>Smart Procurement ERP System</h3>
+                        <p>
+                            A Smart Procurement ERP System developed as a Semester 7 project to organize and streamline procurement workflows, vendor coordination, and purchasing records through a structured enterprise workflow.
+                        </p>
+                        <div class="project-tools">
+                            <span class="tech-tag">ERP System</span>
+                            <span class="tech-tag">Procurement</span>
+                            <span class="tech-tag">Semester 7 Project</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/adrajameet7805/Smart-Procurement-ERP-System" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <i class="fab fa-github" aria-hidden="true"></i> View GitHub Repo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4: RoadGuard AI -->
+                <article class="project-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="project-preview preview-roadguard">
+                        <div class="preview-topbar">
+                            <span class="semester-badge">Semester 8</span>
+                            <span class="status-badge status-progress">
+                                <span class="progress-pulse" aria-hidden="true"></span> Currently in Progress
+                            </span>
+                        </div>
+                        <div class="preview-mockup" aria-hidden="true">
+                            <div class="cv-hud">
+                                <div class="cv-reticle">
+                                    <i class="fas fa-video"></i>
+                                    <span>CV Video Detection</span>
+                                </div>
+                                <div class="cv-scan-line"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-content">
+                        <h3>RoadGuard AI – Intelligent Road Accident Detection System</h3>
+                        <p>
+                            Developing an intelligent road accident detection system using AI and computer vision. Designed to detect road accidents from video footage and support faster incident identification.
+                        </p>
+                        <div class="project-tools">
+                            <span class="tech-tag">AI</span>
+                            <span class="tech-tag">Computer Vision</span>
+                            <span class="tech-tag">Video Analytics</span>
+                        </div>
+                        <div class="project-links">
+                            <span class="btn btn-outline-status btn-sm">
+                                <i class="fas fa-spinner fa-spin-pulse" aria-hidden="true"></i> Currently in Progress
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="certifications section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-subtitle">Verified Credentials</span>
+                <h2 class="section-title">Certifications</h2>
+            </div>
+
+            <div class="certifications-grid">
+                <article class="cert-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="cert-header-row">
+                        <div class="cert-icon-wrapper">
+                            <i class="fab fa-python" aria-hidden="true"></i>
+                        </div>
+                        <span class="cert-pill"><i class="fas fa-shield-halved" aria-hidden="true"></i> Verified</span>
+                    </div>
+                    <div class="cert-content">
+                        <span class="cert-issuer">NPTEL (IIT)</span>
+                        <h3>Data Science in Python</h3>
+                    </div>
+                </article>
+
+                <article class="cert-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="cert-header-row">
+                        <div class="cert-icon-wrapper">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <span class="cert-pill"><i class="fas fa-shield-halved" aria-hidden="true"></i> Verified</span>
+                    </div>
+                    <div class="cert-content">
+                        <span class="cert-issuer">Microsoft &amp; LinkedIn Learning</span>
+                        <h3>Career Essentials in Data Analysis</h3>
+                    </div>
+                </article>
+
+                <article class="cert-card premium-card gs-reveal">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="cert-header-row">
+                        <div class="cert-icon-wrapper">
+                            <i class="fas fa-robot" aria-hidden="true"></i>
+                        </div>
+                        <span class="cert-pill"><i class="fas fa-shield-halved" aria-hidden="true"></i> Verified</span>
+                    </div>
+                    <div class="cert-content">
+                        <span class="cert-issuer">Anthropic</span>
+                        <h3>Claude 101</h3>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <div class="section-header gs-reveal">
+                <span class="section-subtitle">Connect With Me</span>
+                <h2 class="section-title">Contact Me</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-socials gs-reveal">
+                    <p class="socials-desc">
+                        Looking for an Aspiring Data Analyst with hands-on skills in Python, SQL, and Excel? Let's connect to discuss internships, entry-level opportunities, or data projects.
+                    </p>
+
+                    <div class="contact-cards-list">
+                        <div class="contact-card-row premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <a href="mailto:adrajameet7805@gmail.com" class="contact-action-link">
+                                <div class="social-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                                <div class="contact-action-text">
+                                    <span class="contact-action-label">Email</span>
+                                    <span class="contact-action-value">adrajameet7805@gmail.com</span>
+                                </div>
+                            </a>
+                            <button type="button" class="copy-btn" data-copy="adrajameet7805@gmail.com" aria-label="Copy email address" title="Copy email">
+                                <i class="far fa-copy" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="contact-card-row premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <a href="tel:+917043421395" class="contact-action-link">
+                                <div class="social-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                                <div class="contact-action-text">
+                                    <span class="contact-action-label">Phone</span>
+                                    <span class="contact-action-value">7043421395</span>
+                                </div>
+                            </a>
+                            <button type="button" class="copy-btn" data-copy="7043421395" aria-label="Copy phone number" title="Copy phone">
+                                <i class="far fa-copy" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/meet-adraja-a20174284/" target="_blank" rel="noopener noreferrer" class="contact-card-row premium-card contact-link-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="social-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
+                            <div class="contact-action-text">
+                                <span class="contact-action-label">LinkedIn</span>
+                                <span class="contact-action-value">linkedin.com/in/meet-adraja-a20174284</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square action-arrow" aria-hidden="true"></i>
+                        </a>
+
+                        <a href="https://github.com/adrajameet7805" target="_blank" rel="noopener noreferrer" class="contact-card-row premium-card contact-link-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="social-icon"><i class="fab fa-github" aria-hidden="true"></i></div>
+                            <div class="contact-action-text">
+                                <span class="contact-action-label">GitHub</span>
+                                <span class="contact-action-value">github.com/adrajameet7805</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square action-arrow" aria-hidden="true"></i>
+                        </a>
+
+                        <div class="contact-card-row premium-card">
+                            <div class="card-glow" aria-hidden="true"></div>
+                            <div class="social-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                            <div class="contact-action-text">
+                                <span class="contact-action-label">Location</span>
+                                <span class="contact-action-value">Gandhinagar, Gujarat, India</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <!-- Timeline Item 4 -->
-                <div class="timeline-item reveal-right">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content hover-target">
-                        <div class="date">2021</div>
-                        <h3>Completed 10th</h3>
-                        <h4>High School</h4>
-                        <p>Successfully finished my 10th grade education.</p>
-                    </div>
+
+                <div class="contact-form-wrapper gs-reveal">
+                    <form id="contact-form" class="premium-form">
+                        <h3 class="form-heading">Send a Direct Message</h3>
+                        <p class="form-subheading">Composes an email directly to adrajameet7805@gmail.com via your mail client.</p>
+                        <div class="form-group">
+                            <label for="name" class="sr-only">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="sr-only">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="sr-only">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full submit-btn">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Resume Modal (Print / Save as PDF) -->
+    <div id="resume-modal" class="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+        <div class="resume-backdrop" data-close-resume></div>
+        <div class="resume-dialog premium-card">
+            <div class="resume-dialog-toolbar">
+                <span id="resume-modal-title"><i class="fas fa-file-lines" aria-hidden="true"></i> Resume Preview &mdash; Adraja Meet</span>
+                <div class="resume-toolbar-actions">
+                    <button type="button" id="print-resume-btn" class="btn btn-primary btn-sm">
+                        <i class="fas fa-print" aria-hidden="true"></i> Save / Print PDF
+                    </button>
+                    <button type="button" class="resume-close-btn" data-close-resume aria-label="Close resume preview">
+                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="resume-sheet" id="resume-sheet">
+                <div class="rs-header">
+                    <h2>ADRAJA MEET</h2>
+                    <p class="rs-role">Aspiring Data Analyst</p>
+                    <p class="rs-contact">
+                        Gandhinagar, Gujarat, India &bull; 7043421395 &bull; adrajameet7805@gmail.com<br>
+                        LinkedIn: linkedin.com/in/meet-adraja-a20174284 &bull; GitHub: github.com/adrajameet7805
+                    </p>
+                </div>
+                <div class="rs-section">
+                    <h3>Career Objective</h3>
+                    <p>Data Analyst with hands-on experience in Python, SQL, and Excel. Seeking a role where I can use data to support better business decisions.</p>
+                </div>
+                <div class="rs-section">
+                    <h3>Education</h3>
+                    <ul>
+                        <li><strong>B.E. – Information Technology</strong> (2023–2027) &mdash; LDRP Institute of Technology and Research (LDRP-ITR), Gandhinagar.</li>
+                        <li><strong>Higher Secondary (12th) – Science</strong> (2023) &mdash; Gujarat Board | 50.76%</li>
+                        <li><strong>Secondary (10th)</strong> (2021) &mdash; Gujarat Board | 85.5%</li>
+                    </ul>
+                </div>
+                <div class="rs-section">
+                    <h3>Technical Skills</h3>
+                    <p><strong>Programming:</strong> Python, SQL</p>
+                    <p><strong>Tools:</strong> Microsoft Excel, Google Sheets, Power BI (Basic)</p>
+                    <p><strong>Libraries:</strong> Pandas, NumPy, Matplotlib</p>
+                    <p><strong>AI / NLP:</strong> HuggingFace Transformers, DistilBERT, Whisper, DeepFace</p>
+                    <p><strong>Developer Tools:</strong> Git, GitHub, VS Code</p>
+                </div>
+                <div class="rs-section">
+                    <h3>Projects</h3>
+                    <ul>
+                        <li><strong>Twitter Sentiment Analysis Dashboard</strong> (Semester 6, Completed) &mdash; AI-powered multimodal sentiment analysis dashboard (text, audio, video) using DistilBERT, Whisper, DeepFace, Python, and Streamlit.</li>
+                        <li><strong>Indian Car Recommendation Engine</strong> (Semester 6, Completed) &mdash; ML-powered Streamlit application evaluating price fairness and recommending used cars using Random Forest, KNN, Linear Regression, and Scikit-learn.</li>
+                        <li><strong>Smart Procurement ERP System</strong> (Semester 7, Completed) &mdash; Procurement ERP semester project built to streamline purchasing and vendor workflows.</li>
+                        <li><strong>RoadGuard AI – Intelligent Road Accident Detection System</strong> (Semester 8, Currently in Progress) &mdash; AI and computer vision video analysis system for road accident detection.</li>
+                    </ul>
+                </div>
+                <div class="rs-section">
+                    <h3>Certifications</h3>
+                    <ul>
+                        <li>Data Science in Python &mdash; NPTEL (IIT)</li>
+                        <li>Career Essentials in Data Analysis &mdash; Microsoft &amp; LinkedIn Learning</li>
+                        <li>Claude 101 &mdash; Anthropic</li>
+                    </ul>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="section-title reveal">
-                <h2>Get in <span class="gradient-text">Touch</span></h2>
-                <div class="underline"></div>
-            </div>
-            <div class="contact-content wrapper-glass reveal-up">
-                <div class="contact-info" style="width: 100%; text-align: center;">
-                    <h3>Find me online</h3>
-                    <p>Feel free to reach out through any of these platforms:</p>
-                    
-                    <div class="contact-links-grid" style="display: flex; justify-content: center; gap: 30px; margin-top: 30px; flex-wrap: wrap;">
-                        <a href="mailto:adrajameet7805@gmail.com" class="info-item hover-target" style="flex: 1; min-width: 250px; justify-content: center; text-decoration: none;">
-                            <i class="fas fa-envelope"></i>
-                            <span>adrajameet7805@gmail.com</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/meet-adraja-a20174284" target="_blank" rel="noopener noreferrer" class="info-item hover-target" style="flex: 1; min-width: 250px; justify-content: center; text-decoration: none;">
-                            <i class="fab fa-linkedin"></i>
-                            <span>LinkedIn Profile</span>
-                        </a>
-                        <a href="https://github.com/adrajameet7805" target="_blank" rel="noopener noreferrer" class="info-item hover-target" style="flex: 1; min-width: 250px; justify-content: center; text-decoration: none;">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub Profile</span>
-                        </a>
-                    </div>
+    <!-- Back to Top Button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">AM<span>.</span></div>
+                    <p class="footer-title">Adraja Meet &mdash; Aspiring Data Analyst</p>
+                    <p class="footer-location"><i class="fas fa-location-dot" aria-hidden="true"></i> Gandhinagar, Gujarat, India</p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#education">Education</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#certifications">Certifications</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="footer-social-icons">
+                    <a href="mailto:adrajameet7805@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                    <a href="tel:+917043421395" aria-label="Phone" title="Phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/meet-adraja-a20174284/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://github.com/adrajameet7805" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <div class="footer-logo">M<span>.</span></div>
-            <p>&copy; <span id="year"></span> Meet. All Rights Reserved.</p>
-            <div class="footer-links">
-                <a href="#home" class="hover-target">Home</a>
-                <a href="#projects" class="hover-target">Projects</a>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Adraja Meet. Built with clean HTML, CSS &amp; JavaScript.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Certificate Modal -->
-    <div id="certModal" class="modal">
-        <span class="close-modal hover-target">&times;</span>
-        <img class="modal-content" id="certImage">
-        <div id="certCaption"></div>
-    </div>
+    <!-- GSAP via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <!-- Scripts -->
-    <!-- GSAP / ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <!-- Custom Script -->
     <script src="script.js"></script>
 </body>
